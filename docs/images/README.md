@@ -11,9 +11,9 @@ rest are missing and the README has a place waiting for each.
 
 | File | Subject | How it appears | Status |
 |---|---|---|---|
-| `banner.png` | The mark beside the wordmark, on the dark backdrop. 1354 x 461. | Centred, `width="560"`, in a `<picture>` with the light file below. | Present |
-| `banner-paper.png` | The same banner on the light backdrop. 1354 x 461. | The light half of that `<picture>`. | Present |
-| `dashboard.png` | The whole thing working: the shelf of what you are part-way through, recent plays, the sidebar and the header. | Full width, directly under the honesty note. | Present |
+| `banner.png` | The mark beside the wordmark, on the dark backdrop. 2400 x 500, drawn by `Design-Principles/banner.py`. | Centred, `width="800"`, in a `<picture>` with the light file below. | Present |
+| `banner-paper.png` | The same banner on the light backdrop. 2400 x 500. | The light half of that `<picture>`. | Present |
+| `dashboard.png` | The whole thing working: the shelf of what you are part-way through, recent plays, the sidebar and the header. | Full width, directly under the blurb. | Present |
 | `continue-watching.png` | The Continue watching shelf on its own, a few cards with episode progress on them. | `<img align="right" width="300">` beside the Continue watching section. | Present |
 | `anime.png` | The anime grid, showing it as a section of its own rather than a filter. | `<img align="right" width="300">` beside the Anime section. | Present |
 | `stats.png` | The statistics page: the activity heatmap and a chart or two beneath it. | `<img align="right" width="300">` beside the Stats section. | Present |
