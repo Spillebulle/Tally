@@ -1095,6 +1095,8 @@ Python stage stays on the target platform; those wheels carry native extensions.
 Docker Hub needs `DOCKERHUB_USERNAME` + `DOCKERHUB_TOKEN` repo secrets. GHCR uses
 the built-in `GITHUB_TOKEN`.
 
+The Docker Hub description is written from `README.md` by `.github/workflows/dockerhub-description.yml` on every push to `main` that touches the README or its pictures (`tools/dockerhub_readme.py`, master copy in Design-Principles, turns the HTML into Markdown and fails on HTML it cannot turn). There is no hand-kept copy; the short description is the GitHub repository's. The token must be a Read/Write/Delete personal access token.
+
 ---
 
 ## Deliberate choices, so they are not "fixed" later

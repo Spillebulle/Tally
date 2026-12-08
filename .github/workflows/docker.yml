@@ -115,36 +115,8 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: false
 
-      # Docker Hub shows an empty page until something pushes a description, so
-      # push one. It is `docs/dockerhub.md` rather than README.md, because the
-      # two renderers are not the same: Docker Hub renders Markdown and not raw
-      # HTML, and the README's banner is a <picture> element, which is what
-      # gives GitHub its dark and light swap. `enable-url-completion` rewrites
-      # Markdown links and images only, so the README's relative HTML paths
-      # arrived here untouched and resolved to nothing. Deliberately non-fatal:
-      # a description that fails to update must not fail a release whose images
-      # went out fine.
-      - name: Update the Docker Hub description
-        id: hub_description
-        if: env.DOCKERHUB_USERNAME != '' && startsWith(github.ref, 'refs/tags/v')
-        continue-on-error: true
-        uses: peter-evans/dockerhub-description@v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: ${{ secrets.DOCKERHUB_USERNAME }}/tally
-          readme-filepath: ./docs/dockerhub.md
-          short-description: "Self-hosted watch tracker with two-way Plex sync"
-          enable-url-completion: true
-
-      # continue-on-error reports the step's *conclusion* as success even when it
-      # failed, so a broken description is invisible in the run summary — v0.0.1
-      # published with an empty Docker Hub page and a green check. `outcome` holds
-      # the truth; surface it as a warning that is still non-fatal.
-      - name: Warn if the Docker Hub description did not update
-        if: steps.hub_description.outcome == 'failure'
-        run: |
-          echo "::warning::Docker Hub description was not updated (the API refused the request). The images published fine. A 'Forbidden' here usually means DOCKERHUB_TOKEN lacks the scope to edit repository metadata — a Read/Write/Delete personal access token is required, or set the description by hand in the Docker Hub UI."
+      # The Docker Hub description is written from README.md by
+      # dockerhub-description.yml on every push to main, not here.
 
       - name: Create the GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
